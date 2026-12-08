@@ -146,8 +146,6 @@ footer{margin-top:30px;color:#9ca3af;font-size:12px}
   <section id="extras" class="extras">
     <h2>其他渠道与全网检索</h2>
     <div class="extra-list">
-      <a id="extraWechat" target="_blank" rel="noopener noreferrer">微信（搜狗）</a>
-      <a id="extraWeibo" target="_blank" rel="noopener noreferrer">微博</a>
       <a id="extraAll" target="_blank" rel="noopener noreferrer">全网搜索（含全部）</a>
       <a id="extraOtherOnly" target="_blank" rel="noopener noreferrer" style="border-color:#93c5fd;background:#eff6ff;color:#1d4ed8;font-weight:500">全网搜索（自动排除上方 Target 媒体）</a>
     </div>
@@ -217,12 +215,8 @@ footer{margin-top:30px;color:#9ca3af;font-size:12px}
     {name:'搜狐', domain:'sohu.com', cat:'news'},
     {name:'科技日报', domain:'stdaily.com', cat:'tech'},
     {name:'中国科学报', domain:'sciencenet.cn', cat:'tech'},
-    {name:'科学网博客', domain:'blog.sciencenet.cn', cat:'tech'},
-    {name:'果壳', domain:'guokr.com', cat:'tech'},
-    {name:'财经网', domain:'caijing.com.cn', cat:'finance'},
     {name:'财新网', domain:'caixin.com', cat:'finance'},
-    {name:'央视网', domain:'cctv.com', cat:'video'},
-    {name:'央视频', domain:'cntv.cn', cat:'video'}
+    {name:'央视网', domain:'cctv.com', cat:'video'}
   ];
 
   var CATS = {all:'全部', news:'新闻', tech:'科技', finance:'财经', video:'视频', custom:'自定义'};
@@ -330,8 +324,6 @@ footer{margin-top:30px;color:#9ca3af;font-size:12px}
   var countEl = document.getElementById('count');
   var sitesEl = document.getElementById('sites');
   var extras = document.getElementById('extras');
-  var extraWechat = document.getElementById('extraWechat');
-  var extraWeibo = document.getElementById('extraWeibo');
   var extraAll = document.getElementById('extraAll');
   var extraOtherOnly = document.getElementById('extraOtherOnly');
   var toastEl = document.getElementById('toast');
@@ -481,12 +473,6 @@ footer{margin-top:30px;color:#9ca3af;font-size:12px}
     cards.forEach(function (card) {
       card.link.href = q ? buildSearch(card.site.domain) : 'https://' + card.site.domain;
     });
-    extraWechat.href = q
-      ? 'https://weixin.sogou.com/weixin?type=2&query=' + encodeURIComponent(q)
-      : 'https://weixin.sogou.com/';
-    extraWeibo.href = q
-      ? 'https://s.weibo.com/weibo/' + encodeURIComponent(q)
-      : 'https://weibo.com/';
     extraAll.href = q ? buildSearch('') : 'https://www.google.com/';
     extraOtherOnly.href = q ? buildSearch('', allDomains) : 'https://www.google.com/';
   }
