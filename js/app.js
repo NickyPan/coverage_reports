@@ -4,7 +4,7 @@ import { ENGINE, buildSearch as buildEngineSearch } from './engines.js';
 import { normalizeKeyword } from './urls.js';
 import { loadRecent, addRecent, loadCustom, saveCustom, getAllSites } from './store.js';
 import { toast, copyText } from './ui.js';
-import { buildAnalysis, formatReportText } from './report.js';
+import { buildAnalysis, formatReportText, mediaLabel, hitLabel } from './report.js';
 import { addReport, listReports, deleteReport } from './db.js';
 
 var state = {q:'', date:'', span:DEFAULT_SPAN, engine:'google', cat:'all', filter:''};
@@ -317,13 +317,13 @@ function renderDetail(groups) {
 
   var total = 0;
   groups.forEach(function (g) { total += g.urls.length; });
-  detailCount.textContent = total + ' 篇';
+  detailCount.textContent = hitLabel(total);
 
   groups.forEach(function (g) {
     var box = el('div', 'group');
     var head = el('div', 'group-name');
-    head.appendChild(document.createTextNode(g.media + ' '));
-    head.appendChild(el('span', 'n', g.urls.length + ' 篇'));
+    head.appendChild(document.createTextNode(mediaLabel(g) + ' '));
+    head.appendChild(el('span', 'n', '(' + hitLabel(g.urls.length) + ')'));
     box.appendChild(head);
 
     g.items.forEach(function (item) {
@@ -351,6 +351,8 @@ function liveGroupsForView() {
   return analysis.target.groups.map(function (g) {
     return {
       media: g.media,
+      mediaEn: g.mediaEn,
+      domain: g.domain,
       urls: g.items.map(function (i) { return i.url; }),
       items: g.items
     };
@@ -405,7 +407,13 @@ function renderArchiveView() {
   searchMeta.textContent = '存档记录，不重新解析';
 
   var groups = (r.groups || []).map(function (g) {
-    return {media:g.media, urls:g.urls, items:g.urls.map(function (u) { return {url:u, dups:[]}; })};
+    return {
+      media: g.media,
+      mediaEn: g.mediaEn,
+      domain: g.domain,
+      urls: g.urls,
+      items: g.urls.map(function (u) { return {url:u, dups:[]}; })
+    };
   });
 
   paintStats(
@@ -436,7 +444,7 @@ function onPasteInput() {
 function buildReportFromAnalysis() {
   if (!analysis) return null;
   var groups = analysis.target.groups.map(function (g) {
-    return {media:g.media, domain:g.domain, urls:g.items.map(function (i) { return i.url; })};
+    return {media:g.media, mediaEn:g.mediaEn, domain:g.domain, urls:g.items.map(function (i) { return i.url; })};
   });
   return {
     id: 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
@@ -642,7 +650,7 @@ function currentLiveView() {
       total: analysis.total
     },
     groups: analysis.target.groups.map(function (g) {
-      return {media:g.media, urls:g.items.map(function (i) { return i.url; })};
+      return {media:g.media, mediaEn:g.mediaEn, domain:g.domain, urls:g.items.map(function (i) { return i.url; })};
     })
   };
 }

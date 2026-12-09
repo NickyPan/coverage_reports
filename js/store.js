@@ -33,7 +33,7 @@ export function saveCustom(list) {
 
 export function getAllSites() {
   var all = SITES.map(function (s) {
-    return {name:s.name, domain:s.domain, cat:s.cat, custom:false};
+    return {name:s.name, nameEn:s.nameEn, domain:s.domain, cat:s.cat, custom:false};
   });
   loadCustom().forEach(function (s) {
     all.push({name:s.name, domain:s.domain, cat:'custom', custom:true});

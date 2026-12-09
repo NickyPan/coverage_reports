@@ -1,4 +1,31 @@
 import { extractUrls, canonicalizeUrl, createSiteMatcher } from './urls.js';
+import { SITES } from './config.js';
+
+var EN_BY_NAME = {};
+var EN_BY_DOMAIN = {};
+SITES.forEach(function (s) {
+  if (s.nameEn) {
+    EN_BY_NAME[s.name] = s.nameEn;
+    EN_BY_DOMAIN[s.domain.toLowerCase()] = s.nameEn;
+  }
+});
+
+export function mediaLabel(group) {
+  if (!group) return '';
+  if (group.mediaEn) return group.mediaEn;
+  var d = group.domain ? String(group.domain).toLowerCase() : '';
+  if (d && EN_BY_DOMAIN[d]) return EN_BY_DOMAIN[d];
+  if (group.media && EN_BY_NAME[group.media]) return EN_BY_NAME[group.media];
+  return group.media || '';
+}
+
+export function hitWord(n) {
+  return n === 1 ? 'hit' : 'hits';
+}
+
+export function hitLabel(n) {
+  return n + ' ' + hitWord(n);
+}
 
 function ingest(list, keySet, merged) {
   list.forEach(function (raw) {
@@ -39,7 +66,7 @@ export function buildAnalysis(cisionText, searchText, allSites) {
     if (site) {
       var g = groups.get(site.domain);
       if (!g) {
-        g = {media:site.name, domain:site.domain, items:[]};
+        g = {media:site.name, mediaEn:site.nameEn || site.name, domain:site.domain, items:[]};
         groups.set(site.domain, g);
       }
       g.items.push({url:v.cleanUrl, dups:v.dups});
@@ -98,8 +125,8 @@ export function formatReportText(report) {
     lines.push('（无）');
   } else {
     report.groups.forEach(function (g) {
-      lines.push('• ' + g.media + ' (' + g.urls.length + '篇):');
-      g.urls.forEach(function (u) { lines.push('  - ' + u); });
+      lines.push('· ' + mediaLabel(g) + ' (' + hitLabel(g.urls.length) + '):');
+      g.urls.forEach(function (u) { lines.push('- ' + u); });
     });
   }
   return lines.join('\n');
