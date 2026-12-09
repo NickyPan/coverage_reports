@@ -7,85 +7,13 @@
 <meta name="theme-color" content="#2563eb">
 <link rel="icon" href="./favicon.ico" sizes="any">
 <link rel="manifest" href="./manifest.json">
-<style>
-:root{--bg:#f6f7f9;--panel:#fff;--ink:#1f2937;--muted:#6b7280;--line:#e5e7eb;--accent:#2563eb;--soft:#eff6ff;--danger:#dc2626;--success:#16a34a}
-*{box-sizing:border-box}
-[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
-.wrap{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
-header h1{margin:0;font-size:24px;letter-spacing:.02em}
-header p{margin:6px 0 18px;color:var(--muted);font-size:13px}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
-.searchrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.searchrow input[type=text]{flex:1 1 260px;min-width:0;padding:10px 13px;border:1px solid var(--line);border-radius:9px;font-size:15px;background:#fff;color:var(--ink)}
-.searchrow input[type=date]{padding:9px 10px;border:1px solid var(--line);border-radius:9px;font-size:13px;background:#fff;color:var(--ink)}
-.searchrow input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(37,99,235,.12)}
-select,button,input,textarea{font-family:inherit}
-select{padding:10px 10px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);font-size:14px}
-button{cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:9px;padding:9px 14px;font-size:14px}
-button:hover{border-color:#93c5fd;background:var(--soft)}
-.btn-primary{background:var(--accent);border-color:var(--accent);color:#fff}
-.btn-primary:hover{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
-.btn-ghost{padding:6px 10px;font-size:13px}
-.recent{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:12px}
-.recent-label{color:var(--muted);font-size:12px}
-.recent-chip{border:0;background:#f3f4f6;padding:4px 9px;border-radius:999px;font-size:12px;color:#374151}
-.banner{margin-top:14px;padding:10px 13px;border-radius:9px;background:var(--soft);border:1px solid #dbeafe;color:#1e3a8a;font-size:13px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
-.banner b{font-weight:600;word-break:break-all}
-.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:20px 0 12px}
-.chips{display:flex;gap:6px;flex-wrap:wrap}
-.chip{padding:6px 11px;font-size:13px;border-radius:999px}
-.chip.active{background:var(--accent);border-color:var(--accent);color:#fff}
-.toolbar .spacer{flex:1 1 auto}
-.toolbar input[type=text]{padding:8px 10px;border:1px solid var(--line);border-radius:9px;width:160px;font-size:13px;background:#fff;color:var(--ink)}
-.toolbar select{padding:7px 8px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);font-size:13px}
-.count{color:var(--muted);font-size:12px}
-.addform{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px;padding:12px;background:#fff;border:1px dashed #cbd5e1;border-radius:10px}
-.addform input{padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-size:13px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
-.card{position:relative;background:#fff;border:1px solid var(--line);border-radius:11px;padding:12px 13px;transition:border-color .15s,transform .15s}
-.card:hover{border-color:#93c5fd;transform:translateY(-1px)}
-.card-main{display:block;text-decoration:none;color:inherit;padding-right:14px}
-.card-name{display:block;font-weight:600;font-size:14px}
-.card-domain{display:block;color:var(--muted);font-size:12px;margin-top:3px;word-break:break-all}
-.remove{position:absolute;right:8px;top:8px;border:0;background:transparent;color:#9ca3af;padding:0 4px;font-size:18px;line-height:1}
-.remove:hover{color:var(--danger);background:transparent}
-.extras{margin-top:18px;padding-top:14px;border-top:1px dashed var(--line)}
-.extras h2{font-size:14px;margin:0 0 10px;color:var(--muted);font-weight:600}
-.extra-list{display:flex;gap:8px;flex-wrap:wrap}
-.extra-list a{display:inline-block;padding:9px 13px;background:#fff;border:1px solid var(--line);border-radius:9px;text-decoration:none;color:var(--ink);font-size:13px}
-.extra-list a:hover{border-color:#93c5fd;background:var(--soft)}
-
-/* 新增：Coverage 统计工作台样式 */
-.workbench{margin-top:26px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
-.workbench-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px}
-.workbench-head h2{margin:0;font-size:17px}
-.wb-desc{margin:0 0 14px;font-size:13px;color:var(--muted)}
-.wb-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.wb-box{display:flex;flex-direction:column;gap:8px}
-.wb-box label{font-size:13px;font-weight:600;color:var(--ink)}
-.wb-textarea{width:100%;height:190px;padding:10px 12px;border:1px solid var(--line);border-radius:9px;font-size:13px;line-height:1.5;resize:vertical}
-.wb-textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(37,99,235,.12)}
-.stats-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:10px}
-.stat-card{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:12px;text-align:center}
-.stat-num{font-size:22px;font-weight:700;color:var(--accent)}
-.stat-card.other .stat-num{color:#4b5563}
-.stat-card.total .stat-num{color:var(--success)}
-.stat-label{font-size:12px;color:var(--muted);margin-top:2px}
-.wb-output{width:100%;height:130px;padding:10px 12px;border:1px solid var(--line);border-radius:9px;font-size:12px;background:#f9fafb;color:#374151;resize:vertical}
-.wb-actions{display:flex;gap:8px;flex-wrap:wrap}
-
-footer{margin-top:30px;color:#9ca3af;font-size:12px}
-.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,12px);background:#111827;color:#fff;padding:10px 16px;border-radius:9px;font-size:13px;opacity:0;pointer-events:none;transition:.2s;z-index:10}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-@media(max-width:768px){.wb-grid{grid-template-columns:1fr}.wrap{padding:18px 14px 44px}.toolbar input[type=text]{width:100%}.grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
-</style>
+<link rel="stylesheet" href="./css/app.css">
 </head>
 <body>
 <div class="wrap">
   <header>
     <h1>多站点检索 & Coverage 统计台</h1>
-    <p>输入关键词与论文上线日期，一键生成锁定两周时间窗的站内搜索链接，并在下方自动汇总去重报道。</p>
+    <p>输入关键词与上线日期 → 采集 → 粘贴统计 → 保存归档。历史记录保存在本机浏览器中。</p>
   </header>
 
   <section class="panel">
@@ -106,801 +34,116 @@ footer{margin-top:30px;color:#9ca3af;font-size:12px}
       <button class="btn-primary" type="submit">查询</button>
       <button id="clearBtn" type="button">清空</button>
     </form>
+
+    <div class="actionrow">
+      <button id="btnTarget" type="button" class="btn-primary">Target 媒体搜索</button>
+      <a id="btnGlobalExclude" class="btn-link" target="_blank" rel="noopener noreferrer">全网搜索（排除 Target）</a>
+      <a id="btnGlobalAll" class="btn-link" target="_blank" rel="noopener noreferrer">全网搜索（含全部）</a>
+      <span id="queryHint" class="hint"></span>
+    </div>
+
     <div id="recent" class="recent" hidden></div>
-    <div id="banner" class="banner" hidden>
-      <span><b id="bannerText"></b></span>
-      <div style="display:flex;gap:6px">
-        <button id="copyAgentBtn" type="button" class="btn-ghost">复制 Agent 指令</button>
-        <button id="bannerClear" type="button" class="btn-ghost">返回列表</button>
-      </div>
-    </div>
   </section>
 
-  <div class="toolbar">
-    <div id="cats" class="chips"></div>
-    <span class="spacer"></span>
-    <input id="filter" type="text" placeholder="筛选站点…" aria-label="筛选站点">
-    <button id="copyBtn" type="button" class="btn-ghost">复制全部链接</button>
-    <select id="batchSize" aria-label="每次打开数量">
-      <option value="3">每次 3 个</option>
-      <option value="5" selected>每次 5 个</option>
-      <option value="10">每次 10 个</option>
-      <option value="20">每次 20 个</option>
-    </select>
-    <button id="openBtn" type="button" class="btn-ghost">打开前 5 个</button>
-    <button id="addToggle" type="button" class="btn-ghost">+ 自定义</button>
-    <span id="count" class="count"></span>
-    <span id="openStatus" class="count"></span>
-    <button id="resetOpenBtn" type="button" class="btn-ghost" hidden title="重置已打开记录">重置</button>
-  </div>
-
-  <form id="addForm" class="addform" hidden>
-    <input id="addName" type="text" placeholder="站点名称" aria-label="站点名称">
-    <input id="addDomain" type="text" placeholder="域名，如 example.com" aria-label="站点域名">
-    <button type="submit" class="btn-primary">添加</button>
-    <button type="button" id="addCancel">取消</button>
-  </form>
-
-  <section id="sites" class="grid" aria-label="站点列表"></section>
-
-  <section id="extras" class="extras">
-    <h2>其他渠道与全网检索</h2>
-    <div class="extra-list">
-      <a id="extraAll" target="_blank" rel="noopener noreferrer">全网搜索（含全部）</a>
-      <a id="extraOtherOnly" target="_blank" rel="noopener noreferrer" style="border-color:#93c5fd;background:#eff6ff;color:#1d4ed8;font-weight:500">全网搜索（自动排除上方 Target 媒体）</a>
+  <section class="panel">
+    <div class="panel-head">
+      <h2><span class="step">2</span>Coverage 统计 <span class="sub">粘贴后实时去重</span></h2>
+      <span id="lastSaved" class="meta"></span>
     </div>
+
+    <div class="two-col">
+      <div class="col">
+        <label for="cisionInput">Cision 导出粘贴区 <span class="tag">app.cision.one</span></label>
+        <textarea id="cisionInput" class="paste" placeholder="粘贴 Cision Mention Stream 的导出内容，可混杂正文与链接…"></textarea>
+        <span id="cisionMeta" class="meta">未粘贴</span>
+      </div>
+      <div class="col">
+        <label for="searchInput">搜索工具粘贴区 <span class="tag">本站 Target / 全网搜索</span></label>
+        <textarea id="searchInput" class="paste" placeholder="粘贴 Target 媒体与全网搜索到的报道网址…"></textarea>
+        <span id="searchMeta" class="meta">未粘贴</span>
+      </div>
+    </div>
+
+    <div id="archiveBar" class="archive-bar" hidden>
+      <span>正在查看存档：<b id="archiveLabel"></b></span>
+      <button id="archiveExit" type="button" class="btn-sm">退出存档，回到实时统计</button>
+    </div>
+
+    <div class="stats">
+      <div class="stat target"><div class="num" id="statTarget">0</div><div class="lbl">Target Media</div></div>
+      <div class="stat other"><div class="num" id="statOther">0</div><div class="lbl">Other Media</div></div>
+      <div class="stat total"><div class="num" id="statTotal">0</div><div class="lbl">总报道数 Total</div></div>
+    </div>
+    <div id="breakdown" class="breakdown"></div>
+
+    <div class="savebar">
+      <button id="btnSave" type="button" class="btn-primary">保存本次结果</button>
+      <button id="btnCopyReport" type="button" class="btn-ghost">复制完整报告</button>
+      <button id="btnCopyTarget" type="button" class="btn-ghost">仅复制 Target 网址</button>
+      <span class="note">仅保存 3 个数字 + Target 链接，不保存粘贴原文</span>
+    </div>
+
+    <details id="detailWrap" class="detail">
+      <summary>查看 Target 去重明细 <span id="detailCount" class="cnt"></span></summary>
+      <div id="detailBody" class="detail-body"></div>
+    </details>
   </section>
 
-  <!-- 新增：Coverage 报道去重统计工作台 -->
-  <section class="workbench">
-    <div class="workbench-head">
-      <h2>📊 Coverage 自动去重与统计工作台</h2>
-      <div class="wb-actions">
-        <button id="wbClearBtn" type="button" class="btn-ghost">清空工作台</button>
+  <section class="panel">
+    <div class="panel-head">
+      <h2><span class="step">3</span>历史回顾</h2>
+      <div class="tools">
+        <span id="histMeta" class="meta"></span>
+        <button id="btnExportAll" type="button" class="btn-ghost" disabled>全部导出（JSON）</button>
       </div>
     </div>
-    <p class="wb-desc">把 <b>Cision 导出的内容/链接</b>、<b>Target 媒体搜索到的报道网址</b>、<b>全网搜索复制的结果</b> 全部粘贴到左侧框内（支持混杂普通文本），系统将自动提取 URL、标准化去重，并根据上方媒体列表自动拆分为 Target Media 与 Other Media。</p>
-    
-    <div class="wb-grid">
-      <div class="wb-box">
-        <label for="rawInput">1. 粘贴所有原始文本 / URL 列表（自动识别并去重）</label>
-        <textarea id="rawInput" class="wb-textarea" placeholder="直接在此粘贴 Cision 列表文本、网页报道链接、或浏览器地址栏复制的网址...&#10;例如：&#10;https://www.thepaper.cn/newsDetail_forward_12345&#10;http://www.xinhuanet.com/tech/2026-12/08/c_112233.htm?utm_source=rss&#10;..."></textarea>
-      </div>
-
-      <div class="wb-box">
-        <label>2. 自动统计结果（实时去重）</label>
-        <div class="stats-cards">
-          <div class="stat-card">
-            <div class="stat-num" id="statTarget">0</div>
-            <div class="stat-label">Target Media</div>
-          </div>
-          <div class="stat-card other">
-            <div class="stat-num" id="statOther">0</div>
-            <div class="stat-label">Other Media</div>
-          </div>
-          <div class="stat-card total">
-            <div class="stat-num" id="statTotal">0</div>
-            <div class="stat-label">总报道数 (Total)</div>
-          </div>
-        </div>
-        <textarea id="reportOutput" class="wb-output" readonly placeholder="统计明细与去重后的 Target Media URL 列表将自动生成在此处..."></textarea>
-        <div class="wb-actions">
-          <button id="copyReportBtn" type="button" class="btn-primary btn-ghost">复制完整统计报告</button>
-          <button id="copyTargetUrlsBtn" type="button" class="btn-ghost">仅复制 Target 网址列表</button>
-        </div>
-      </div>
-    </div>
+    <div id="histList" class="hist"></div>
+    <details id="histMore" class="more" hidden>
+      <summary id="histMoreSummary">查看更早的记录</summary>
+      <div id="histMoreList" class="hist"></div>
+    </details>
   </section>
 
-  <footer>纯静态单文件 · 无外部依赖 · 关键词与日期状态自动保存于网址 Hash 中</footer>
+  <details id="cardsPanel" class="panel collapsed-panel">
+    <summary>
+      <span class="arrow">▸</span>
+      <span>Target 媒体检索</span>
+      <span id="cardsCount" class="count"></span>
+    </summary>
+    <div class="collapsed-body">
+      <div class="toolbar">
+        <div id="cats" class="chips"></div>
+        <span class="spacer"></span>
+        <input id="filter" type="text" placeholder="筛选站点…" aria-label="筛选站点">
+        <button id="copyBtn" type="button" class="btn-ghost">复制全部链接</button>
+        <select id="batchSize" aria-label="每次打开数量">
+          <option value="3">每次 3 个</option>
+          <option value="5" selected>每次 5 个</option>
+          <option value="10">每次 10 个</option>
+          <option value="20">每次 20 个</option>
+        </select>
+        <button id="openBtn" type="button" class="btn-ghost">打开前 5 个</button>
+        <button id="addToggle" type="button" class="btn-ghost">+ 自定义</button>
+        <span id="count" class="count"></span>
+        <span id="openStatus" class="count"></span>
+        <button id="resetOpenBtn" type="button" class="btn-ghost" hidden title="重置已打开记录">重置</button>
+      </div>
+
+      <form id="addForm" class="addform" hidden>
+        <input id="addName" type="text" placeholder="站点名称" aria-label="站点名称">
+        <input id="addDomain" type="text" placeholder="域名，如 example.com" aria-label="站点域名">
+        <button type="submit" class="btn-primary">添加</button>
+        <button type="button" id="addCancel">取消</button>
+      </form>
+
+      <section id="sites" class="grid" aria-label="站点列表"></section>
+    </div>
+  </details>
+
+  <footer>零依赖 · 无构建步骤 · 历史记录存于本机 IndexedDB</footer>
 </div>
 <div id="toast" class="toast" role="status"></div>
 
-<script>
-(function () {
-  'use strict';
-
-  var SITES = [
-    {name:'人民日报', domain:'people.com.cn', cat:'news'},
-    {name:'新华网', domain:'xinhuanet.com', cat:'news'},
-    {name:'中国新闻网', domain:'chinanews.com', cat:'news'},
-    {name:'光明日报', domain:'gmw.cn', cat:'news'},
-    {name:'参考消息', domain:'cankaoxiaoxi.com', cat:'news'},
-    {name:'环球时报', domain:'huanqiu.com', cat:'news'},
-    {name:'澎湃新闻', domain:'thepaper.cn', cat:'news'},
-    {name:'凤凰网', domain:'ifeng.com', cat:'news'},
-    {name:'新浪', domain:'sina.com.cn', cat:'news'},
-    {name:'腾讯网', domain:'qq.com', cat:'news'},
-    {name:'网易', domain:'163.com', cat:'news'},
-    {name:'搜狐', domain:'sohu.com', cat:'news'},
-    {name:'科技日报', domain:'stdaily.com', cat:'tech'},
-    {name:'中国科学报', domain:'sciencenet.cn', cat:'tech'},
-    {name:'财新网', domain:'caixin.com', cat:'finance'},
-    {name:'央视网', domain:'cctv.com', cat:'video'}
-  ];
-
-  var CATS = {all:'全部', news:'新闻', tech:'科技', finance:'财经', video:'视频', custom:'自定义'};
-
-  // 计算日期区间（YYYY-MM-DD + spanDays）
-  function getDateRange(dateStr, spanDays) {
-    var days = parseInt(spanDays, 10) || 0;
-    if (!dateStr || days <= 0) return null;
-    var parts = dateStr.split('-');
-    if (parts.length !== 3) return null;
-    var start = new Date(Date.UTC(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10)));
-    if (isNaN(start.getTime())) return null;
-    var end = new Date(start.getTime() + days * 86400000);
-    return {start: start, end: end};
-  }
-
-  function formatGoogleDate(d) {
-    return (d.getUTCMonth() + 1) + '/' + d.getUTCDate() + '/' + d.getUTCFullYear();
-  }
-
-  function withSite(q, site) {
-    return (site ? 'site:' + site + ' ' : '') + q;
-  }
-
-  var ENGINE = {
-    google: {
-      label:'Google',
-      build:function (q, site, range, excludeSites) {
-        var query = q;
-        if (excludeSites && excludeSites.length) {
-          query += ' ' + excludeSites.map(function (d) { return '-site:' + d; }).join(' ');
-        }
-        var url = 'https://www.google.com/search?filter=0&as_sitesearch=' + encodeURIComponent(site || '') + '&as_q=' + encodeURIComponent(query);
-        if (range) {
-          url += '&tbs=' + encodeURIComponent('cdr:1,cd_min:' + formatGoogleDate(range.start) + ',cd_max:' + formatGoogleDate(range.end));
-        }
-        return url;
-      }
-    },
-    bing: {
-      label:'必应',
-      build:function (q, site, range, excludeSites) {
-        var query = withSite(q, site);
-        if (excludeSites && excludeSites.length) {
-          query += ' ' + excludeSites.map(function (d) { return '-site:' + d; }).join(' ');
-        }
-        var url = 'https://cn.bing.com/search?q=' + encodeURIComponent(query);
-        if (range) {
-          var d1 = Math.floor(range.start.getTime() / 86400000);
-          var d2 = Math.floor(range.end.getTime() / 86400000);
-          url += '&filters=' + encodeURIComponent('ex1:"ez5_' + d1 + '_' + d2 + '"');
-        }
-        return url;
-      }
-    },
-    baidu: {
-      label:'百度',
-      build:function (q, site, range, excludeSites) {
-        var query = withSite(q, site);
-        if (excludeSites && excludeSites.length) {
-          query += ' ' + excludeSites.map(function (d) { return '-site:' + d; }).join(' ');
-        }
-        return 'https://www.baidu.com/s?wd=' + encodeURIComponent(query);
-      }
-    },
-    sogou: {
-      label:'搜狗',
-      build:function (q, site) {
-        return 'https://www.sogou.com/web?query=' + encodeURIComponent(withSite(q, site));
-      }
-    }
-  };
-
-  var recentKey = 'searchhub.recent.v1';
-  var customKey = 'searchhub.custom.v1';
-  var state = {q:'', date:'', span:'14', engine:'google', cat:'all', filter:''};
-  var cards = [];
-  var toastTimer = null;
-  var opened = Object.create(null);
-  var openedKey = null;
-
-  var form = document.getElementById('searchForm');
-  var qInput = document.getElementById('q');
-  var pubDateInput = document.getElementById('pubDate');
-  var dateSpanSel = document.getElementById('dateSpan');
-  var engineSel = document.getElementById('engine');
-  var clearBtn = document.getElementById('clearBtn');
-  var recentEl = document.getElementById('recent');
-  var banner = document.getElementById('banner');
-  var bannerText = document.getElementById('bannerText');
-  var copyAgentBtn = document.getElementById('copyAgentBtn');
-  var bannerClear = document.getElementById('bannerClear');
-  var catsEl = document.getElementById('cats');
-  var filterInput = document.getElementById('filter');
-  var copyBtn = document.getElementById('copyBtn');
-  var batchSize = document.getElementById('batchSize');
-  var openBtn = document.getElementById('openBtn');
-  var openStatus = document.getElementById('openStatus');
-  var resetOpenBtn = document.getElementById('resetOpenBtn');
-  var addToggle = document.getElementById('addToggle');
-  var addForm = document.getElementById('addForm');
-  var addName = document.getElementById('addName');
-  var addDomain = document.getElementById('addDomain');
-  var addCancel = document.getElementById('addCancel');
-  var countEl = document.getElementById('count');
-  var sitesEl = document.getElementById('sites');
-  var extras = document.getElementById('extras');
-  var extraAll = document.getElementById('extraAll');
-  var extraOtherOnly = document.getElementById('extraOtherOnly');
-  var toastEl = document.getElementById('toast');
-
-  // 工作台 DOM
-  var rawInput = document.getElementById('rawInput');
-  var statTarget = document.getElementById('statTarget');
-  var statOther = document.getElementById('statOther');
-  var statTotal = document.getElementById('statTotal');
-  var reportOutput = document.getElementById('reportOutput');
-  var copyReportBtn = document.getElementById('copyReportBtn');
-  var copyTargetUrlsBtn = document.getElementById('copyTargetUrlsBtn');
-  var wbClearBtn = document.getElementById('wbClearBtn');
-
-  function normalize(value) {
-    return String(value || '').replace(/[，,]/g, ' ').replace(/\s+/g, ' ').trim();
-  }
-
-  function readStore(key) {
-    try { return JSON.parse(localStorage.getItem(key) || '[]') || []; }
-    catch (e) { return []; }
-  }
-
-  function writeStore(key, value) {
-    try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
-  }
-
-  function loadRecent() {
-    var list = readStore(recentKey);
-    return Array.isArray(list) ? list.filter(function (x) { return typeof x === 'string'; }) : [];
-  }
-
-  function loadCustom() {
-    var list = readStore(customKey);
-    return Array.isArray(list) ? list.filter(function (x) { return x && x.name && x.domain; }) : [];
-  }
-
-  function saveCustom(list) { writeStore(customKey, list); }
-
-  function getAllSites() {
-    var all = SITES.map(function (s) {
-      return {name:s.name, domain:s.domain, cat:s.cat, custom:false};
-    });
-    loadCustom().forEach(function (s) {
-      all.push({name:s.name, domain:s.domain, cat:'custom', custom:true});
-    });
-    return all;
-  }
-
-  function toast(message) {
-    toastEl.textContent = message;
-    toastEl.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2600);
-  }
-
-  function readHash() {
-    var params = new URLSearchParams(location.hash.replace(/^#/, ''));
-    var engine = params.get('engine');
-    var cat = params.get('cat');
-    state.q = normalize(params.get('q'));
-    state.date = params.get('date') || '';
-    state.span = params.get('span') || '14';
-    state.engine = Object.prototype.hasOwnProperty.call(ENGINE, engine) ? engine : 'google';
-    state.cat = Object.prototype.hasOwnProperty.call(CATS, cat) ? cat : 'all';
-  }
-
-  function writeHash() {
-    var params = new URLSearchParams();
-    if (state.q) params.set('q', state.q);
-    if (state.date) params.set('date', state.date);
-    if (state.span !== '14') params.set('span', state.span);
-    if (state.engine !== 'google') params.set('engine', state.engine);
-    if (state.cat !== 'all') params.set('cat', state.cat);
-    var next = params.toString();
-    if (next !== location.hash.replace(/^#/, '')) location.hash = next;
-  }
-
-  function buildSearch(domain, excludeSites) {
-    var range = getDateRange(state.date, state.span);
-    return ENGINE[state.engine].build(state.q, domain, range, excludeSites);
-  }
-
-  function makeCard(site) {
-    var li = document.createElement('div');
-    li.className = 'card';
-    li.dataset.cat = site.cat;
-    li.dataset.search = (site.name + ' ' + site.domain).toLowerCase();
-
-    var main = document.createElement('a');
-    main.className = 'card-main';
-    main.target = '_blank';
-    main.rel = 'noopener noreferrer';
-
-    var name = document.createElement('span');
-    name.className = 'card-name';
-    name.textContent = site.name;
-    var domain = document.createElement('span');
-    domain.className = 'card-domain';
-    domain.textContent = site.domain;
-    main.appendChild(name);
-    main.appendChild(domain);
-    li.appendChild(main);
-
-    if (site.custom) {
-      var remove = document.createElement('button');
-      remove.type = 'button';
-      remove.className = 'remove';
-      remove.title = '删除自定义站点';
-      remove.textContent = '\u00d7';
-      remove.addEventListener('click', function (e) {
-        e.preventDefault();
-        e.stopPropagation();
-        saveCustom(loadCustom().filter(function (x) { return x.domain !== site.domain; }));
-        rebuildCards();
-        analyzeCoverage();
-        toast('已删除：' + site.name);
-      });
-      li.appendChild(remove);
-    }
-
-    return {el:li, link:main, site:site};
-  }
-
-  function rebuildCards() {
-    cards = [];
-    sitesEl.textContent = '';
-    var all = getAllSites();
-    all.forEach(function (site) {
-      var card = makeCard(site);
-      cards.push(card);
-      sitesEl.appendChild(card.el);
-    });
-    updateLinks();
-    applyFilters();
-  }
-
-  function updateLinks() {
-    var q = state.q;
-    var currentKey = q + '|' + state.date + '|' + state.span + '|' + state.engine;
-    if (openedKey !== currentKey) {
-      opened = Object.create(null);
-      openedKey = currentKey;
-    }
-    var allDomains = getAllSites().map(function (s) { return s.domain; });
-
-    cards.forEach(function (card) {
-      card.link.href = q ? buildSearch(card.site.domain) : 'https://' + card.site.domain;
-    });
-    extraAll.href = q ? buildSearch('') : 'https://www.google.com/';
-    extraOtherOnly.href = q ? buildSearch('', allDomains) : 'https://www.google.com/';
-  }
-
-  function applyFilters() {
-    var term = state.filter.trim().toLowerCase();
-    var visible = 0;
-    cards.forEach(function (card) {
-      var okCat = state.cat === 'all' || card.site.cat === state.cat;
-      var okTerm = !term || card.el.dataset.search.indexOf(term) !== -1;
-      card.el.hidden = !(okCat && okTerm);
-      if (okCat && okTerm) visible++;
-    });
-    extras.hidden = !!term || (state.cat !== 'all' && state.cat !== 'custom');
-    countEl.textContent = visible + ' 个站点';
-    updateOpenButton();
-  }
-
-  function remainingCards() {
-    return cards.filter(function (card) { return !card.el.hidden && !opened[card.site.domain]; });
-  }
-
-  function updateOpenButton() {
-    var active = !!state.q;
-    batchSize.hidden = !active;
-    openBtn.hidden = !active;
-    openStatus.hidden = !active;
-    if (!active) {
-      openStatus.textContent = '';
-      return;
-    }
-    var visible = cards.filter(function (card) { return !card.el.hidden; });
-    var remaining = remainingCards();
-    var size = parseInt(batchSize.value, 10) || 5;
-    var done = visible.length - remaining.length;
-    openStatus.textContent = '已打开 ' + done + ' / ' + visible.length;
-    resetOpenBtn.hidden = done === 0;
-    openBtn.disabled = remaining.length === 0;
-    openBtn.textContent = remaining.length === 0 ? '已全部打开' :
-      (done === 0 ? '打开前 ' + Math.min(size, remaining.length) + ' 个' :
-        '再打开 ' + Math.min(size, remaining.length) + ' 个');
-  }
-
-  function updateBanner() {
-    banner.hidden = !state.q;
-    if (!state.q) return;
-    var dateInfo = state.date ? (' · 时间：' + state.date + ' 起 ' + state.span + ' 天内') : '';
-    bannerText.textContent = '关键词：' + state.q + dateInfo + '（' + ENGINE[state.engine].label + '）';
-  }
-
-  function updateChips() {
-    Array.prototype.forEach.call(catsEl.children, function (chip) {
-      var active = chip.dataset.cat === state.cat;
-      chip.classList.toggle('active', active);
-      chip.setAttribute('aria-pressed', active ? 'true' : 'false');
-    });
-  }
-
-  function syncFromState(syncInput) {
-    if (syncInput) {
-      qInput.value = state.q;
-      pubDateInput.value = state.date;
-      dateSpanSel.value = state.span;
-    }
-    engineSel.value = state.engine;
-    updateLinks();
-    applyFilters();
-    updateBanner();
-    updateChips();
-  }
-
-  function renderCats() {
-    Object.keys(CATS).forEach(function (key) {
-      var chip = document.createElement('button');
-      chip.type = 'button';
-      chip.className = 'chip';
-      chip.dataset.cat = key;
-      chip.textContent = CATS[key];
-      chip.addEventListener('click', function () {
-        state.cat = key;
-        writeHash();
-        syncFromState(false);
-      });
-      catsEl.appendChild(chip);
-    });
-  }
-
-  function renderRecent() {
-    var list = loadRecent();
-    recentEl.textContent = '';
-    recentEl.hidden = !list.length;
-    if (!list.length) return;
-    var label = document.createElement('span');
-    label.className = 'recent-label';
-    label.textContent = '最近：';
-    recentEl.appendChild(label);
-    list.forEach(function (keyword) {
-      var chip = document.createElement('button');
-      chip.type = 'button';
-      chip.className = 'recent-chip';
-      chip.textContent = keyword;
-      chip.addEventListener('click', function () {
-        qInput.value = keyword;
-        if (form.requestSubmit) form.requestSubmit();
-        else form.dispatchEvent(new Event('submit', {cancelable:true}));
-      });
-      recentEl.appendChild(chip);
-    });
-  }
-
-  function addRecent(keyword) {
-    var list = loadRecent().filter(function (x) { return x !== keyword; });
-    list.unshift(keyword);
-    writeStore(recentKey, list.slice(0, 8));
-    renderRecent();
-  }
-
-  function visibleUrls() {
-    var urls = [];
-    cards.forEach(function (card) { if (!card.el.hidden) urls.push(card.link.href); });
-    if (!extras.hidden) {
-      Array.prototype.forEach.call(extras.querySelectorAll('a'), function (a) { urls.push(a.href); });
-    }
-    return urls;
-  }
-
-  function copyText(text, successMessage) {
-    function fallback() {
-      var area = document.createElement('textarea');
-      area.value = text;
-      area.style.position = 'fixed';
-      area.style.opacity = '0';
-      document.body.appendChild(area);
-      area.select();
-      var ok = false;
-      try { ok = document.execCommand('copy'); } catch (e) {}
-      document.body.removeChild(area);
-      toast(ok ? successMessage : '复制失败，请手动选择内容');
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () { toast(successMessage); }, fallback);
-    } else {
-      fallback();
-    }
-  }
-
-  // ================= Coverage 自动提取与去重统计引擎 =================
-  var IGNORED_HOSTS = [
-    'google.com', 'google.com.hk', 'bing.com', 'cn.bing.com',
-    'baidu.com', 'sogou.com', 'cision.one', 'app.cision.one', 'nickypan.github.io'
-  ];
-
-  function canonicalizeUrl(rawUrl) {
-    try {
-      var u = new URL(rawUrl.replace(/[),.;'"\]>]+$/, ''));
-      var host = u.hostname.toLowerCase().replace(/^www\./, '');
-      // 过滤搜索引擎自身跳转链接
-      if (IGNORED_HOSTS.some(function (ig) { return host === ig || host.endsWith('.' + ig); })) {
-        return null;
-      }
-      // 保留关键文章 ID 参数，剥离常见追踪参数
-      var keepParams = new URLSearchParams();
-      u.searchParams.forEach(function (val, key) {
-        if (!/^(utm_|spm|from|source|ref|fbclid|gclid|igshid)/i.test(key)) {
-          keepParams.set(key, val);
-        }
-      });
-      var qs = keepParams.toString();
-      var path = u.pathname.replace(/\/+$/, '');
-      return {
-        key: host + path + (qs ? '?' + qs : ''),
-        cleanUrl: u.origin + u.pathname + (qs ? '?' + qs : ''),
-        host: host
-      };
-    } catch (e) {
-      return null;
-    }
-  }
-
-  function matchTargetSite(host, allSites) {
-    // 优先匹配更具体的子域名（如 blog.sciencenet.cn 优先于 sciencenet.cn）
-    var sorted = allSites.slice().sort(function (a, b) { return b.domain.length - a.domain.length; });
-    for (var i = 0; i < sorted.length; i++) {
-      var d = sorted[i].domain.toLowerCase().replace(/^www\./, '');
-      if (host === d || host.endsWith('.' + d)) {
-        return sorted[i];
-      }
-    }
-    return null;
-  }
-
-  var lastTargetUrls = [];
-
-  function analyzeCoverage() {
-    var text = rawInput.value || '';
-    var matches = text.match(/https?:\/\/[^\s<>"'()[\]]+/gi) || [];
-    var allSites = getAllSites();
-    var seen = Object.create(null);
-
-    var targetGroups = Object.create(null); // domain -> {name, urls:[]}
-    var otherUrls = [];
-
-    matches.forEach(function (m) {
-      var norm = canonicalizeUrl(m);
-      if (!norm || seen[norm.key]) return;
-      seen[norm.key] = true;
-
-      var matchedSite = matchTargetSite(norm.host, allSites);
-      if (matchedSite) {
-        if (!targetGroups[matchedSite.domain]) {
-          targetGroups[matchedSite.domain] = {name: matchedSite.name, domain: matchedSite.domain, urls: []};
-        }
-        targetGroups[matchedSite.domain].urls.push(norm.cleanUrl);
-      } else {
-        otherUrls.push(norm.cleanUrl);
-      }
-    });
-
-    var targetCount = 0;
-    var targetLines = [];
-    lastTargetUrls = [];
-
-    // 按原始 SITES 顺序输出分项统计
-    allSites.forEach(function (site) {
-      var g = targetGroups[site.domain];
-      if (g && g.urls.length > 0) {
-        targetCount += g.urls.length;
-        targetLines.push('• ' + g.name + ' (' + g.urls.length + '篇):');
-        g.urls.forEach(function (u) {
-          targetLines.push('  - ' + u);
-          lastTargetUrls.push(u);
-        });
-      }
-    });
-
-    var otherCount = otherUrls.length;
-    var totalCount = targetCount + otherCount;
-
-    statTarget.textContent = targetCount;
-    statOther.textContent = otherCount;
-    statTotal.textContent = totalCount;
-
-    if (totalCount === 0) {
-      reportOutput.value = '';
-      return;
-    }
-
-    var summary = [
-      '=== Coverage Report 汇总 ===',
-      '关键词: ' + (state.q || '未填写') + (state.date ? ' | 上线日期: ' + state.date + ' (' + state.span + '天内)' : ''),
-      'Total Mentions: ' + totalCount,
-      'Target Media Mentions: ' + targetCount,
-      'Other Media Mentions: ' + otherCount,
-      '',
-      '--- Target Media 报道明细与网址 ---',
-      targetLines.length ? targetLines.join('\n') : '（无）'
-    ];
-    reportOutput.value = summary.join('\n');
-  }
-
-  rawInput.addEventListener('input', analyzeCoverage);
-
-  wbClearBtn.addEventListener('click', function () {
-    rawInput.value = '';
-    analyzeCoverage();
-    toast('已清空统计工作台');
-  });
-
-  copyReportBtn.addEventListener('click', function () {
-    if (!reportOutput.value) { toast('当前没有可复制的统计结果'); return; }
-    copyText(reportOutput.value, '已复制完整统计报告');
-  });
-
-  copyTargetUrlsBtn.addEventListener('click', function () {
-    if (!lastTargetUrls.length) { toast('当前没有 Target Media 网址'); return; }
-    copyText(lastTargetUrls.join('\n'), '已复制 ' + lastTargetUrls.length + ' 条 Target 网址');
-  });
-
-  copyAgentBtn.addEventListener('click', function () {
-    var promptText = [
-      '请帮我执行本篇论文的 Coverage Report 搜集：',
-      '1. 检索关键词：' + state.q,
-      '2. 论文上线日期：' + (state.date || '[请补充日期]') + '（统计范围：上线起 ' + state.span + ' 天内）',
-      '3. 自建检索工具直达链接：' + location.href,
-      '4. 请结合 Cision (app.cision.one/monitoring) 与上述工具的搜索结果，收集所有报道 URL 并粘贴回该页面的「Coverage 自动去重与统计工作台」生成最终数据。'
-    ].join('\n');
-    copyText(promptText, '已复制 Agent 执行指令');
-  });
-
-  // ================= 原有事件绑定 =================
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var keyword = normalize(qInput.value);
-    if (!keyword) { clearBtn.click(); return; }
-    state.q = keyword;
-    state.date = pubDateInput.value;
-    state.span = dateSpanSel.value;
-    addRecent(keyword);
-    writeHash();
-    syncFromState(true);
-    analyzeCoverage();
-    qInput.blur();
-  });
-
-  function clearSearch() {
-    state.q = '';
-    writeHash();
-    syncFromState(true);
-    qInput.focus();
-  }
-
-  clearBtn.addEventListener('click', clearSearch);
-  bannerClear.addEventListener('click', clearSearch);
-
-  [engineSel, pubDateInput, dateSpanSel].forEach(function (el) {
-    el.addEventListener('change', function () {
-      var typed = normalize(qInput.value);
-      if (typed !== state.q) {
-        state.q = typed;
-        if (typed) addRecent(typed);
-      }
-      state.engine = engineSel.value;
-      state.date = pubDateInput.value;
-      state.span = dateSpanSel.value;
-      writeHash();
-      syncFromState(false);
-      analyzeCoverage();
-    });
-  });
-
-  filterInput.addEventListener('input', function () {
-    state.filter = filterInput.value;
-    applyFilters();
-  });
-
-  copyBtn.addEventListener('click', function () {
-    var urls = visibleUrls();
-    if (!urls.length) { toast('当前没有可复制的链接'); return; }
-    copyText(urls.join('\n'), '已复制 ' + urls.length + ' 条链接');
-  });
-
-  batchSize.addEventListener('change', updateOpenButton);
-
-  resetOpenBtn.addEventListener('click', function () {
-    opened = Object.create(null);
-    updateOpenButton();
-    toast('已重置，可重新请求打开');
-  });
-
-  openBtn.addEventListener('click', function () {
-    var size = parseInt(batchSize.value, 10) || 5;
-    var batch = remainingCards().slice(0, size);
-    if (!batch.length) { toast('已全部打开'); return; }
-    if (size >= 20 && !window.confirm('一次打开 20 个页面可能较慢，也可能被浏览器拦截。继续？')) return;
-    batch.forEach(function (card) {
-      var a = document.createElement('a');
-      a.href = card.link.href;
-      a.target = '_blank';
-      a.rel = 'noopener noreferrer';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      opened[card.site.domain] = true;
-    });
-    updateOpenButton();
-    toast('已请求打开 ' + batch.length + ' 个；若浏览器拦截，请允许本页弹窗或用「复制全部链接」');
-  });
-
-  addToggle.addEventListener('click', function () {
-    addForm.hidden = !addForm.hidden;
-    if (!addForm.hidden) addName.focus();
-  });
-
-  addCancel.addEventListener('click', function () { addForm.hidden = true; });
-
-  addForm.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var name = addName.value.trim();
-    var domain = addDomain.value.trim().replace(/^https?:\/\//i, '').replace(/[/?#].*$/, '').toLowerCase();
-    if (!name || !/^[a-z0-9][a-z0-9.-]*\.[a-z]{2,}$/i.test(domain)) {
-      toast('请填写名称和有效域名');
-      return;
-    }
-    var exists = SITES.some(function (s) { return s.domain === domain; }) ||
-      loadCustom().some(function (s) { return s.domain === domain; });
-    if (exists) { toast('该站点已存在'); return; }
-    var list = loadCustom();
-    list.push({name:name, domain:domain});
-    saveCustom(list);
-    addName.value = '';
-    addDomain.value = '';
-    addForm.hidden = true;
-    rebuildCards();
-    analyzeCoverage();
-    toast('已添加：' + name);
-  });
-
-  document.addEventListener('keydown', function (e) {
-    var tag = document.activeElement ? document.activeElement.tagName : '';
-    var typing = tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA';
-    if (e.key === '/' && !typing) {
-      e.preventDefault();
-      qInput.focus();
-      qInput.select();
-    }
-    if (e.key === 'Escape') {
-      if (document.activeElement === filterInput) {
-        filterInput.value = '';
-        state.filter = '';
-        applyFilters();
-      } else if (state.q && !typing) {
-        clearSearch();
-      }
-    }
-  });
-
-  window.addEventListener('hashchange', function () {
-    readHash();
-    syncFromState(true);
-  });
-
-  readHash();
-  renderCats();
-  renderRecent();
-  rebuildCards();
-  syncFromState(true);
-  if (!state.q) qInput.focus();
-})();
-</script>
+<script type="module" src="./js/app.js"></script>
 </body>
 </html>
